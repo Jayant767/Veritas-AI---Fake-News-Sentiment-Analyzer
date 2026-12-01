@@ -1,0 +1,22 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: veritas-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - veritas_mongo_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    container_name: veritas-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - veritas_redis_data:/data
+
+volumes:
+  veritas_mongo_data:
+  veritas_redis_data:
